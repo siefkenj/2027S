@@ -2,6 +2,9 @@
 // `../preamble.typ`, which this re-exports.
 
 #import "../preamble.typ": *
+// `function-graph` and its plots (`graph-fn`, `graph-dot`, ...): the graphs of
+// functions, drawn as in alfonso-calculus-materials.
+#import "function-graph.typ": *
 
 // ---------------------------------------------------------------------------
 // Sources
@@ -94,9 +97,43 @@
 // built-in for this.
 #let restrict(body, lo, hi) = $lr(#body thin |, size: #140%)_(#lo)^(#hi)$
 
+// TEMPORARY, while choosing between two versions of a problem. Where the
+// MAT137 slides these decks were ported from and alfonso-calculus-materials
+// ask a different version of the same problem, both are in the deck, one
+// after the other, each opening with this banner: `"original"` (the slide as
+// ported) or `"alfonso"` (the alfonso-calculus-materials version). Keep one,
+// delete the other, and delete the banner. `grep version-banner` finds them.
+#let version-banner(which) = {
+  let (fill, label) = if which == "original" {
+    (rgb("#d35400"), [ORIGINAL --- current MAT149 slide])
+  } else {
+    (rgb("#6c3483"), [ALFONSO-CALCULUS-MATERIALS version])
+  }
+  block(
+    width: 100%,
+    fill: fill,
+    inset: (x: .6em, y: .5em),
+    radius: 3pt,
+    align(center, text(fill: white, weight: "bold", size: 1.1em)[#label #h(.6em) (pick one)]),
+  )
+}
+
 // ---------------------------------------------------------------------------
 // Graphics
 // ---------------------------------------------------------------------------
+
+// A drawing scaled to `width` (or `height`), as an image would be; given
+// both, it is stretched to them. From alfonso-calculus-materials, whose graphs
+// (`function-graph`) are drawn at the size of the 550 × 450 px originals and
+// scaled with this.
+#let drawing(width: auto, height: auto, body) = context {
+  let natural = measure(body)
+  let x = if width != auto { width / natural.width } else if height != auto {
+    height / natural.height
+  } else { 1 }
+  let y = if height != auto { height / natural.height } else { x }
+  box(scale(x: x * 100%, y: y * 100%, reflow: true, body))
+}
 
 // A number line with the lower sums (red) piling up below the lower integral
 // and the upper sums (green) piling down above the upper integral. `lower` and

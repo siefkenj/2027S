@@ -19,7 +19,7 @@ Each class opens with a slide naming the MAT137 videos to watch before the next 
 | `slides-12.typ` | 12 — Improper integrals |
 | `slides-13.typ` | 13 — Series |
 | `slides-14.typ` | 14 — Power series and Taylor series |
-| `images/` | Graphs used by units 7–9 (copied from the MAT137 sources) |
+| `function-graph.typ` | Draws the graphs in units 7–9 (from alfonso-calculus-materials) |
 
 `preamble.typ` holds the MAT149-specific pieces and re-exports everything from
 `../preamble.typ`. It is not a standalone document and is not built by CI.
@@ -59,6 +59,21 @@ Two checks worth repeating after editing a deck: the footer is painted over the
 body, so content that overflows is *hidden*, not visible; and a slide that the
 autosizer splits into two columns can separate a statement from its maths
 (use `two-column: false`).
+
+## Graphs
+
+The graphs of functions (units 7–9) are drawn in Typst, in the slide that
+shows them, with `function-graph` and `drawing` — taken, with the formulas,
+from the same questions in
+[alfonso-calculus-materials](https://siefkenj.github.io/alfonso-calculus-materials).
+They replace the SVGs G20, G21, G22, G22a and G22b of the MAT137 sources.
+
+## Versions still to choose
+
+Where alfonso-calculus-materials has a different version of a problem, both
+are in the deck, the current slide first, each under a `version-banner`
+(`grep -n version-banner MAT149/*.typ`). Keep one, delete the other slide and
+the banner; delete `version-banner` from `preamble.typ` once none is left.
 
 ## Differences from the MAT137 LaTeX slides
 
